@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign In - No To GBV</title>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f6f6f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+.content { max-width: 400px; width: 100%; }
+h1 { font-size: 2rem; font-weight: 800; color: #222; margin-bottom: 0.5rem; }
+.gbv-text { color: #8a2be2; }
+.tagline { font-size: 1rem; color: #555; margin-bottom: 1.5rem; }
+
+/* Form styling */
+.auth-form {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+/* Input container to position icon */
+.input-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+/* Label above input */
+.auth-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+  z-index: 1;
+}
+
+/* Input fields */
+.auth-form input {
+  width: 100%;
+  padding: 12px 12px 12px 40px; /* left padding for icon */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+/* Bootstrap icons inside input */
+.input-container i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a2be2;
+  font-size: 1.2rem;
+  pointer-events: none; /* so clicks go to input */
+}
+
+/* Sign in button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0044cc, #0066ff);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,68,204,0.3);
+  transition: 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+.login-btn:hover { background: linear-gradient(135deg, #003399, #0052cc); transform: scale(1.03); }
+.login-btn:active { transform: scale(0.97); background: #003399; }
+
+p { margin-top: 12px; font-size: 0.9rem; color: #333; }
+p a { color: #8a2be2; text-decoration: none; font-weight: 600; }
+p a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="content">
+  <h1>NO TO <span class="gbv-text">GBV</span></h1>
+  <p class="tagline">Welcome back. Please sign in to continue.</p>
+
+  <!-- Form that redirects to home.html -->
+  <form action="home.html" class="auth-form">
+    
+    <div class="input-container">
+      <label for="loginUsername">Username</label>
+      <i class="bi bi-person"></i>
+      <input type="text" id="loginUsername" required />
+    </div>
+
+    <div class="input-container">
+      <label for="loginPassword">Password</label>
+      <i class="bi bi-lock"></i>
+      <input type="password" id="loginPassword" required />
+    </div>
+
+    <button type="submit" class="login-btn">
+      <i class="bi bi-box-arrow-in-right"></i>
+      Sign In
+    </button>
+  </form>
+
+  <p>New here? <a href="signup.html">Create an account</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign Up - No To GBV</title>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f6f6f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.content {
+  max-width: 400px;
+  width: 100%;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #222;
+}
+
+.gbv-text {
+  color: #8a2be2;
+}
+
+.tagline {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+/* Input container to position icons */
+.input-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+  z-index: 1;
+}
+
+/* Input fields with padding for icons */
+form input {
+  width: 100%;
+  padding: 12px 12px 12px 40px; /* left padding for icon */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  line-height: 1.2rem;
+}
+
+/* Icons inside input fields */
+.input-container i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a2be2;
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+/* Sign up button */
+.signup-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0044cc, #0066ff);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 68, 204, 0.3);
+  transition: 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.signup-btn:hover {
+  background: linear-gradient(135deg, #003399, #0052cc);
+  transform: scale(1.03);
+}
+
+.signup-btn:active {
+  transform: scale(0.97);
+  background: #003399;
+}
+
+p {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+p a {
+  color: #8a2be2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="content">
+  <h1>NO TO <span class="gbv-text">GBV</span></h1>
+  <p class="tagline">Create an account to continue.</p>
+
+  <!-- Form redirects to signin.html -->
+  <form id="myForm">
+    
+    <div class="input-container">
+      <label for="username">Username</label>
+      <i class="bi bi-person"></i>
+      <input type="text" name="username" id="username" required />
+    </div>
+
+    <div class="input-container">
+      <label for="email">Email</label>
+      <i class="bi bi-envelope"></i>
+      <input type="email" name="email" id="email" required />
+    </div>
+
+    <div class="input-container">
+      <label for="password">Password</label>
+      <i class="bi bi-lock"></i>
+      <input type="password" name="password" id="password" minlength="6" required />
+    </div>
+
+    <button type="submit" class="signup-btn">
+      <i class="bi bi-box-arrow-in-right"></i>
+      Sign Up
+    </button>
+  </form>
+
+  <p>Already have an account? 
+    <a href="signin.html">Sign in</a>
+  </p>
+</div>
+
+
+  <script>
+    const form = document.getElementById("myForm");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault(); // prevent refresh
+
+      // Collect form data into an object
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries()); 
+
+      console.log("Form data:", data); // log data before sending
+
+      try {
+        const response = await fetch("http://localhost:8000/users", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to send data");
+        }
+
+        const result = await response.json();
+        console.log("Response from backend:", result);
+
+      } catch (error) {
+        console.error("Error:", error.message);
+      }
+    });
+  </script>
+</body>
+</html>

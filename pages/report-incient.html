@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Report Incident</title>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  background: #fff;
+  color: #000;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Back arrow */
+.back-arrow {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 16px;
+  color: #000;
+  font-size: 1.25rem;
+}
+
+/* Header */
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: red;
+}
+
+/* Input and textarea */
+.input-container {
+  position: relative;
+}
+
+.input-container i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8a2be2;
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  color: #000;
+  resize: none;
+  font-family: inherit;
+}
+
+textarea {
+  height: 100px;
+  margin-top: 8px;
+}
+
+/* Autocomplete dropdown */
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  max-height: 180px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.autocomplete-item {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.autocomplete-item:hover {
+  background-color: #f0f0f0;
+}
+
+/* Upload media card */
+.upload-card {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 8px;
+  user-select: none;
+}
+
+.upload-media {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.upload-desc {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #333;
+  margin-left: 36px;
+  margin-top: -8px;
+  margin-bottom: 0;
+}
+
+/* Toggle switch */
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.toggle-label {
+  font-weight: 700;
+  font-size: 1rem;
+  user-select: none;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 13px;
+  transition: 0.3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .slider {
+  background-color: #4f46e5;
+}
+
+input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  background-color: red;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 14px 0;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #4338ca;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Back arrow -->
+  <a href="../index.html" class="back-arrow" aria-label="Go back">
+    <i class="bi bi-arrow-left"></i>
+  </a>
+
+  <h1>Report Incident</h1>
+
+  <!-- Location input with autocomplete -->
+  <div class="input-container">
+    <i class="bi bi-geo-alt"></i>
+    <input type="text" id="location" placeholder="Enter street or city" aria-label="Incident Location" autocomplete="off"/>
+    <div id="autocomplete-list" class="autocomplete-list"></div>
+  </div>
+
+  <div class="input-container">
+    <i class="bi bi-pencil-square"></i>
+    <textarea placeholder="Describe the incident..." aria-label="Incident Description"></textarea>
+  </div>
+
+  <div class="upload-card">
+    <label class="upload-media" for="upload">
+      <i class="bi bi-upload"></i>
+      Upload Media
+    </label>
+    <input type="file" id="upload" accept="image/*,video/*" style="display:none" />
+    <div class="upload-desc">Optional photo or audio</div>
+  </div>
+
+  <div class="toggle-container">
+    <span class="toggle-label">Report Anonymously</span>
+    <label class="switch" aria-label="Report Anonymously Toggle">
+      <input type="checkbox" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <button class="submit-btn" type="submit">Submit</button>
+</div>
+
+<script>
+const apiKey = '56da46010d5d487287ef5f2ef247c8ee';
+const locationInput = document.getElementById('location');
+const autocompleteList = document.getElementById('autocomplete-list');
+
+// Function to fetch place suggestions from Geoapify
+async function fetchPlaces(query) {
+  if (!query) return [];
+  const url = `https://api.geoapify.com/v1/geocode/autocomplete?text=${encodeURIComponent(query)}&limit=5&apiKey=${apiKey}`;
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    return data.features || [];
+  } catch (err) {
+    console.error(err);
+    return [];
+  }
+}
+
+// Render autocomplete items
+locationInput.addEventListener('input', async () => {
+  const query = locationInput.value;
+  const places = await fetchPlaces(query);
+
+  autocompleteList.innerHTML = '';
+  places.forEach(place => {
+    const div = document.createElement('div');
+    div.className = 'autocomplete-item';
+    div.textContent = place.properties.formatted;
+    div.addEventListener('click', () => {
+      locationInput.value = div.textContent;
+      autocompleteList.innerHTML = '';
+    });
+    autocompleteList.appendChild(div);
+  });
+});
+
+// Close autocomplete if clicked outside
+document.addEventListener('click', (e) => {
+  if (!locationInput.contains(e.target)) {
+    autocompleteList.innerHTML = '';
+  }
+});
+</script>
+
+</body>
+</html>
